@@ -37,24 +37,12 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="min-w-0 lg:col-span-7">
               <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-slate-600 dark:text-neutral-400">
-                <span className="inline-flex items-center gap-2 font-medium text-slate-800 dark:text-neutral-200">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  Terbuka untuk magang & junior software engineer
-                </span>
-                <span aria-hidden="true" className="text-slate-300 dark:text-neutral-700">/</span>
+                <span className="font-medium text-slate-800 dark:text-neutral-200">Mahasiswi Semester 5</span>
+                <span aria-hidden="true" className="text-slate-300 dark:text-neutral-700">•</span>
                 <span className="inline-flex items-center gap-1.5 min-w-0">
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-rose-500" />
                   <span className="truncate">Tangerang, Banten</span>
                 </span>
-                <span aria-hidden="true" className="text-slate-300 dark:text-neutral-700">/</span>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('jadwal')}
-                  className="inline-flex items-center gap-1.5 font-medium text-rose-700 underline decoration-rose-300 underline-offset-4 transition-colors hover:text-rose-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-300 dark:decoration-rose-800 dark:hover:text-rose-200"
-                >
-                  <Clock className="h-3.5 w-3.5 shrink-0" />
-                  <span>Lihat status & jadwal</span>
-                </button>
               </div>
 
               <p className="mb-3 text-sm font-medium tracking-wide text-slate-500 dark:text-neutral-400">
@@ -69,7 +57,7 @@ export const Hero: React.FC<HeroProps> = ({
               </h1>
 
               <p className="mt-6 max-w-2xl text-[15px] leading-7 text-slate-600 dark:text-neutral-300 sm:text-base">
-                Mahasiswi semester 5 di Universitas Insan Pembangunan Indonesia yang membangun web responsif dengan React, Laravel, dan PHP; mengelola infrastruktur server multi-domain; serta menerapkan praktik keamanan siber secara praktis.
+                Mahasiswi semester 5 di Universitas Insan Pembangunan Indonesia yang berfokus pada pengembangan web (React, Laravel, PHP) serta administrasi dan operasional IT.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
