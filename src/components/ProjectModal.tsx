@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import {
   X,
   ExternalLink,
@@ -52,19 +52,19 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-white dark:bg-[#121620] rounded-2xl shadow-2xl border border-slate-200 dark:border-neutral-800 text-left"
+        className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-neutral-800 dark:bg-[#121620] text-left"
       >
         {/* Sticky Close Button */}
         <button
           type="button"
           onClick={onClose}
           aria-label="Tutup Detail Proyek"
-          className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/85 dark:bg-neutral-800/85 backdrop-blur-md text-slate-600 dark:text-neutral-300 hover:text-rose-600 dark:hover:text-rose-400 border border-slate-200/80 dark:border-neutral-700 shadow-xs transition-colors"
+          className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/85 dark:bg-neutral-800/85 backdrop-blur-md text-slate-600 dark:text-neutral-300 hover:text-rose-600 dark:hover:text-rose-400 border border-slate-200/80 dark:border-neutral-700 shadow-none transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
@@ -86,7 +86,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               <span aria-hidden="true">·</span>
               <span>{project.period}</span>
             </div>
-            <h2 id="modal-title" className="text-xl sm:text-2xl font-extrabold text-white">
+            <h2 id="modal-title" className="text-xl font-bold tracking-tight sm:text-2xl text-white">
               {project.title}
             </h2>
           </div>
@@ -95,7 +95,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         {/* Modal Body */}
         <div className="p-6 sm:p-8 space-y-6">
           {/* Metadata & Key Metrics Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 p-3 rounded-xl bg-slate-50 dark:bg-neutral-900/60 border border-slate-200/80 dark:border-neutral-800 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-slate-50 p-3 dark:bg-neutral-900/50 border border-slate-200/80 dark:border-neutral-800 text-xs">
             <div>
               <span className="text-slate-400">Posisi: </span>
               <span className="font-bold text-slate-900 dark:text-white">{project.role}</span>
@@ -108,42 +108,50 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           </div>
 
           {/* HR Rubric 4: Spesifik Kontribusi Peran */}
-          <div className="p-4 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/40">
+          <div className="rounded-lg border border-rose-200/70 bg-rose-50/50 p-4 dark:border-rose-900/40 dark:bg-rose-950/20">
             <h3 className="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400 flex items-center gap-1.5 mb-1.5">
               <UserCheck className="w-4 h-4 text-rose-500" />
               <span>Transparansi Kontribusi Peran (Role Contribution)</span>
             </h3>
-            <p className="text-xs sm:text-sm text-slate-800 dark:text-neutral-200 leading-relaxed font-medium">
+            <p className="text-sm leading-7 text-slate-800 dark:text-neutral-200">
               {project.roleContribution}
             </p>
           </div>
 
-          {/* HR Rubric 1: Problem Solving & Solusi Nyata */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-neutral-900/60 border border-slate-200/80 dark:border-neutral-800">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5 mb-2">
-                <ShieldAlert className="w-4 h-4 text-amber-500" />
-                <span>Masalah Nyata yang Diselesaikan</span>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="min-w-0 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
+              <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-700 dark:text-amber-400">
+                <ShieldAlert className="h-4 w-4 text-amber-500" />
+                <span>Masalah</span>
               </h3>
-              <p className="text-xs sm:text-sm text-slate-700 dark:text-neutral-300 leading-relaxed">
+              <p className="text-sm leading-6 text-slate-700 dark:text-neutral-300">
                 {project.problemSolved}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-neutral-900/60 border border-slate-200/80 dark:border-neutral-800">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 mb-2">
-                <Cpu className="w-4 h-4 text-emerald-500" />
-                <span>Arsitektur & Pendekatan Teknis</span>
+            <div className="min-w-0 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
+              <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-400">
+                <Cpu className="h-4 w-4 text-emerald-500" />
+                <span>Pendekatan Teknis</span>
               </h3>
-              <p className="text-xs sm:text-sm text-slate-700 dark:text-neutral-300 leading-relaxed">
+              <p className="text-sm leading-6 text-slate-700 dark:text-neutral-300">
                 {project.architectureApproach}
               </p>
             </div>
           </div>
 
+          <div>
+            <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-neutral-400">
+              Ringkasan Studi Kasus
+            </h3>
+            <p className="text-sm leading-7 text-slate-600 dark:text-neutral-300">
+              {project.longDescription}
+            </p>
+          </div>
+
           {/* HR Rubric 3: Kemudahan Uji Coba bagi Recruiter (Akun Demo) */}
           {project.demoCredentials && (
-            <div className="p-4 rounded-xl bg-slate-900 text-white dark:bg-neutral-900 border border-slate-800 dark:border-neutral-700">
+            <div className="rounded-lg border border-slate-800 bg-slate-900 p-4 text-white dark:border-neutral-700 dark:bg-neutral-950">
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2">
                   <Key className="w-4 h-4 text-amber-400" />
@@ -157,8 +165,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
-                <div className="flex items-center justify-between p-2 rounded-lg bg-slate-800/80 dark:bg-neutral-800/80 border border-slate-700">
-                  <span className="text-slate-300 truncate mr-2">Email: {project.demoCredentials.email}</span>
+                <div className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-slate-700 bg-slate-800/80 p-2 dark:bg-neutral-800/80">
+                  <span className="min-w-0 truncate text-slate-300">Email: {project.demoCredentials.email}</span>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(project.demoCredentials!.email, 'email')}
@@ -169,8 +177,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between p-2 rounded-lg bg-slate-800/80 dark:bg-neutral-800/80 border border-slate-700">
-                  <span className="text-slate-300 truncate mr-2">Pass: {project.demoCredentials.password}</span>
+                <div className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-slate-700 bg-slate-800/80 p-2 dark:bg-neutral-800/80">
+                  <span className="min-w-0 truncate text-slate-300">Pass: {project.demoCredentials.password}</span>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(project.demoCredentials!.password, 'pass')}
@@ -199,7 +207,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               {project.features.map((feature, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-neutral-900/50 text-xs text-slate-700 dark:text-neutral-300 border border-slate-200/60 dark:border-neutral-800/60"
+                  className="flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs leading-6 text-slate-700 dark:border-neutral-800 dark:bg-neutral-900/50 dark:text-neutral-300"
                 >
                   <CheckCircle2 className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                   <span>{feature}</span>
@@ -217,7 +225,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-medium border border-rose-200/60 dark:border-rose-900/40"
+                  className="rounded-md border border-rose-100 bg-rose-50 px-2.5 py-1 text-[11px] font-medium text-rose-700 dark:border-rose-900/40 dark:bg-rose-950/30 dark:text-rose-300"
                 >
                   {tag}
                 </span>
@@ -233,7 +241,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-slate-800 dark:text-neutral-200 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
                 >
                   <Github className="w-4 h-4" />
                   <span>Repositori & README.md</span>
@@ -246,7 +254,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-bold rounded-xl bg-rose-600 hover:bg-rose-700 text-white shadow-xs hover:shadow-rose-500/20 transition-all"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-rose-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500"
               >
                 <span>Buka Live Demo</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -258,3 +266,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
     </div>
   );
 };
+
+
+

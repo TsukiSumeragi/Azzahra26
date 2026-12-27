@@ -1,6 +1,6 @@
-import React from 'react';
+﻿import React from 'react';
 import { ArrowUpRight, Send, MapPin, Linkedin, Github, Mail, ShieldCheck, Server, Code2, Clock, BookOpen } from 'lucide-react';
-import { PERSONAL_INFO, WORKING_HOURS } from '../data/portfolioData';
+import { PERSONAL_INFO } from '../data/portfolioData';
 import { RevealOnScroll } from './common/RevealOnScroll';
 
 interface HeroProps {
@@ -14,7 +14,6 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenResume,
   onNavigateToSchedule,
   onNavigateToMatkul,
-  onNavigateToAbout,
 }) => {
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -26,163 +25,131 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="beranda"
-      className="relative pt-6 sm:pt-12 pb-16 md:pb-24 overflow-hidden"
+      className="relative overflow-hidden pt-8 pb-16 sm:pt-14 md:pb-24"
     >
-      {/* Subtle Dusty Pink Ambient Glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-br from-pink-300/15 via-pink-400/10 to-transparent dark:from-pink-500/10 dark:via-pink-900/10 dark:to-transparent blur-3xl rounded-full"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -right-20 w-80 h-80 bg-pink-200/20 dark:bg-pink-900/15 blur-3xl rounded-full"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[320px] w-[560px] -translate-x-1/2 rounded-full bg-gradient-to-br from-rose-200/30 via-rose-100/10 to-transparent blur-3xl dark:from-rose-500/10 dark:via-rose-900/10"
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll direction="up" delayMs={50}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Left Column: Content */}
-            <div className="lg:col-span-7 flex flex-col items-start text-left">
-              {/* Status and Location metadata (zero-pill clean unboxed text) */}
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-neutral-600 dark:text-neutral-400 mb-4">
-                <span className="inline-flex items-center gap-1.5 text-pink-700 dark:text-pink-300 font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  Terbuka untuk Magang & Junior Software Engineer
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
+            <div className="min-w-0 lg:col-span-7">
+              <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-slate-600 dark:text-neutral-400">
+                <span className="inline-flex items-center gap-2 font-medium text-slate-800 dark:text-neutral-200">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  Terbuka untuk magang & junior software engineer
                 </span>
-                <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">·</span>
-                <span className="inline-flex items-center gap-1 text-neutral-500 dark:text-neutral-400">
-                  <MapPin className="w-3.5 h-3.5 text-pink-500" />
-                  Tangerang, Banten
+                <span aria-hidden="true" className="text-slate-300 dark:text-neutral-700">/</span>
+                <span className="inline-flex items-center gap-1.5 min-w-0">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-rose-500" />
+                  <span className="truncate">Tangerang, Banten</span>
                 </span>
-                <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">·</span>
+                <span aria-hidden="true" className="text-slate-300 dark:text-neutral-700">/</span>
                 <button
                   type="button"
                   onClick={() => scrollToSection('jadwal')}
-                  className="inline-flex items-center gap-1 text-pink-600 dark:text-pink-400 hover:underline font-semibold"
+                  className="inline-flex items-center gap-1.5 font-medium text-rose-700 underline decoration-rose-300 underline-offset-4 transition-colors hover:text-rose-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-300 dark:decoration-rose-800 dark:hover:text-rose-200"
                 >
-                  <Clock className="w-3 h-3" />
-                  <span>Cek Status & Jadwal Kuliah</span>
+                  <Clock className="h-3.5 w-3.5 shrink-0" />
+                  <span>Lihat status & jadwal</span>
                 </button>
               </div>
 
-              {/* Sapaan Hangat */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.15] mb-4 text-balance">
-                {PERSONAL_INFO.shortGreeting}
-                <span className="text-pink-600 dark:text-pink-400">,</span>{' '}
-                <br className="hidden sm:inline" />
-                <span className="bg-gradient-to-r from-pink-600 via-pink-500 to-rose-400 bg-clip-text text-transparent">
-                  Azzahra
+              <p className="mb-3 text-sm font-medium tracking-wide text-slate-500 dark:text-neutral-400">
+                {PERSONAL_INFO.shortGreeting}, saya
+              </p>
+              <h1 className="max-w-3xl text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl">
+                Azzahra
+                <span className="text-rose-500">.</span>
+                <span className="mt-3 block text-[0.58em] font-semibold leading-[1.3] tracking-normal text-slate-700 dark:text-neutral-200 sm:text-[0.52em]">
+                  Software Engineering Student, Web Developer, dan IT Administrator.
                 </span>
               </h1>
 
-              {/* Headline highlighting roles */}
-              <p className="text-lg sm:text-xl font-medium text-neutral-800 dark:text-neutral-200 mb-4 leading-relaxed">
-                Software Engineering Student <span className="text-pink-500">/</span> Web Developer <span className="text-pink-500">/</span> IT Administrator
+              <p className="mt-6 max-w-2xl text-[15px] leading-7 text-slate-600 dark:text-neutral-300 sm:text-base">
+                Mahasiswi semester 5 di Universitas Insan Pembangunan Indonesia yang membangun web responsif dengan React, Laravel, dan PHP; mengelola infrastruktur server multi-domain; serta menerapkan praktik keamanan siber secara praktis.
               </p>
 
-              {/* Concise Bio */}
-              <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 mb-6 max-w-xl leading-relaxed">
-                Mahasiswi semester 5 di Universitas Insan Pembangunan Indonesia yang menggabungkan keahlian perancangan web responsif (React, Laravel, PHP), keandalan manajemen server terpusat (20+ domain), dan ketelitian mitigasi keamanan siber (SOC & Burp Suite).
-              </p>
-
-              {/* Quick Navigation pills */}
-              <div className="flex flex-wrap items-center gap-2 mb-8 text-xs">
-                {onNavigateToSchedule && (
-                  <button
-                    type="button"
-                    onClick={onNavigateToSchedule}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pink-50 dark:bg-pink-950/40 text-pink-700 dark:text-pink-300 border border-pink-200/80 dark:border-pink-900/60 hover:bg-pink-100 transition-colors"
-                  >
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>Jadwal Kuliah Semester 5 & Jam Kerja</span>
-                  </button>
-                )}
-                {onNavigateToMatkul && (
-                  <button
-                    type="button"
-                    onClick={onNavigateToMatkul}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors"
-                  >
-                    <BookOpen className="w-3.5 h-3.5 text-pink-500" />
-                    <span>Dokumentasi Belajar 8 Matkul</span>
-                  </button>
-                )}
-              </div>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 w-full sm:w-auto mb-10">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => scrollToSection('proyek')}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-pink-600 hover:bg-pink-700 active:scale-[0.98] shadow-md shadow-pink-600/20 transition-all duration-200 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-pink-500"
+                  className="inline-flex min-w-0 items-center justify-center gap-2 rounded-lg bg-rose-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-rose-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0c0f17]"
                 >
-                  <span>Lihat Proyek</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <span>Lihat proyek</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0" />
                 </button>
-
                 <button
                   type="button"
                   onClick={() => scrollToSection('kontak')}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-neutral-800 hover:text-pink-600 bg-white dark:bg-neutral-900 dark:text-neutral-200 dark:hover:text-pink-300 border border-neutral-200 dark:border-neutral-800 hover:border-pink-300 dark:hover:border-pink-800 shadow-xs transition-all duration-200 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-pink-500"
+                  className="inline-flex min-w-0 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-rose-300 hover:text-rose-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 dark:border-neutral-700 dark:bg-transparent dark:text-neutral-100 dark:hover:border-rose-700 dark:hover:text-rose-300 dark:focus-visible:ring-offset-[#0c0f17]"
                 >
-                  <Send className="w-4 h-4 text-pink-500" />
-                  <span>Hubungi Saya</span>
+                  <Send className="h-4 w-4 shrink-0 text-rose-500" />
+                  <span>Hubungi saya</span>
                 </button>
-
                 <button
                   type="button"
                   onClick={onOpenResume}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-pink-700 dark:text-pink-300 hover:bg-pink-50 dark:hover:bg-pink-950/30 transition-colors"
+                  className="inline-flex items-center gap-2 px-2 py-3 text-sm font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-rose-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-neutral-300 dark:decoration-neutral-700 dark:hover:text-rose-300"
                 >
-                  <span>Ringkasan Resume</span>
+                  <span>Lihat ringkasan CV</span>
                 </button>
               </div>
 
-              {/* Social Links */}
-              <div className="flex items-center gap-4 text-neutral-500 dark:text-neutral-400">
-                <span className="text-xs font-medium uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
-                  Hubungkan:
+              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-slate-200/80 pt-6 dark:border-neutral-800">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 dark:text-neutral-500">
+                  Terhubung
                 </span>
-                <a
-                  href={PERSONAL_INFO.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg hover:text-pink-600 dark:hover:text-pink-400 hover:bg-pink-50 dark:hover:bg-neutral-900 transition-colors"
-                  aria-label="LinkedIn Azzahra"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg hover:text-pink-600 dark:hover:text-pink-400 hover:bg-pink-50 dark:hover:bg-neutral-900 transition-colors"
-                  aria-label="GitHub Azzahra"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  className="p-2 rounded-lg hover:text-pink-600 dark:hover:text-pink-400 hover:bg-pink-50 dark:hover:bg-neutral-900 transition-colors"
-                  aria-label="Kirim Email"
-                >
-                  <Mail className="w-4 h-4" />
-                </a>
+                <div className="flex items-center gap-1">
+                  <a
+                    href={PERSONAL_INFO.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-md p-2 text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-rose-300"
+                    aria-label="LinkedIn Azzahra"
+                  >
+                    <Linkedin className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={PERSONAL_INFO.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-md p-2 text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-rose-300"
+                    aria-label="GitHub Azzahra"
+                  >
+                    <Github className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={`mailto:${PERSONAL_INFO.email}`}
+                    className="rounded-md p-2 text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-rose-300"
+                    aria-label="Kirim Email"
+                  >
+                    <Mail className="h-4 w-4" />
+                  </a>
+                </div>
+                <div className="flex min-w-0 flex-wrap gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-neutral-400">
+                  {onNavigateToSchedule && (
+                    <button type="button" onClick={onNavigateToSchedule} className="inline-flex items-center gap-1.5 hover:text-rose-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500 dark:hover:text-rose-300">
+                      <Clock className="h-3.5 w-3.5 text-rose-500" />
+                      <span>Jam kerja & kuliah</span>
+                    </button>
+                  )}
+                  {onNavigateToMatkul && (
+                    <button type="button" onClick={onNavigateToMatkul} className="inline-flex items-center gap-1.5 hover:text-rose-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500 dark:hover:text-rose-300">
+                      <BookOpen className="h-3.5 w-3.5 text-rose-500" />
+                      <span>Dokumentasi 8 matkul</span>
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* Right Column: Visual Anchor & Portrait */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-sm sm:max-w-md">
-                {/* Outer Decorative Gradient Ring */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 -m-3 bg-gradient-to-tr from-pink-400/30 via-rose-300/20 to-pink-500/20 dark:from-pink-600/20 dark:via-rose-900/20 dark:to-pink-400/10 rounded-3xl blur-xl"
-                />
-
-                {/* Main Card Frame */}
-                <div className="relative bg-white dark:bg-neutral-900 rounded-2xl p-3 border border-pink-100 dark:border-neutral-800 shadow-xl shadow-pink-500/5">
-                  <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-800">
+            <div className="min-w-0 lg:col-span-5 lg:pt-4">
+              <div className="mx-auto w-full max-w-md lg:ml-auto lg:mr-0">
+                <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
+                  <div className="aspect-[4/4.6] overflow-hidden bg-slate-100 dark:bg-neutral-800">
                     <img
                       src={PERSONAL_INFO.avatar}
                       alt="Azzahra - Software Engineering Student & IT Administrator"
@@ -190,38 +157,41 @@ export const Hero: React.FC<HeroProps> = ({
                       loading="eager"
                       decoding="async"
                       fetchPriority="high"
-                      className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-500"
+                      className="h-full w-full object-cover object-center"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/70 via-transparent to-transparent opacity-80" />
-
-                    {/* Overlay text at bottom of portrait */}
-                    <div className="absolute bottom-3 left-3 right-3 text-white">
-                      <p className="text-xs font-semibold text-pink-300 uppercase tracking-wider">
-                        Universitas Insan Pembangunan Indonesia
-                      </p>
-                      <p className="text-sm font-bold truncate">
-                        BTech Software Engineering (2024 - 2028)
-                      </p>
-                    </div>
                   </div>
+                  <figcaption className="border-t border-slate-200 px-4 py-4 dark:border-neutral-800">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-rose-600 dark:text-rose-400">
+                      Universitas Insan Pembangunan Indonesia
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-white">
+                      BTech Software Engineering
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-neutral-400">2024–2028</p>
+                  </figcaption>
+                </figure>
 
-                  {/* Micro highlights underneath portrait */}
-                  <div className="mt-3 grid grid-cols-3 gap-2 text-center pt-2 border-t border-neutral-100 dark:border-neutral-800/80">
-                    <div className="p-1.5">
-                      <Code2 className="w-4 h-4 mx-auto text-pink-500 mb-1" />
-                      <span className="block text-[11px] font-bold text-neutral-800 dark:text-neutral-200">React & Laravel</span>
-                      <span className="block text-[10px] text-neutral-400">Web Dev</span>
+                <div className="mt-5 grid grid-cols-1 gap-3 border-t border-slate-200/80 pt-5 text-sm dark:border-neutral-800 sm:grid-cols-3 sm:gap-4">
+                  <div className="min-w-0">
+                    <div className="mb-2 flex items-center gap-2 text-slate-500 dark:text-neutral-400">
+                      <Code2 className="h-4 w-4 shrink-0 text-rose-500" />
+                      <span className="text-[11px] font-semibold uppercase tracking-wide">Web</span>
                     </div>
-                    <div className="p-1.5 border-x border-neutral-100 dark:border-neutral-800">
-                      <Server className="w-4 h-4 mx-auto text-pink-500 mb-1" />
-                      <span className="block text-[11px] font-bold text-neutral-800 dark:text-neutral-200">PT. Arai Rubber</span>
-                      <span className="block text-[10px] text-neutral-400">IT Admin</span>
+                    <p className="font-medium leading-5 text-slate-800 dark:text-neutral-100">React & Laravel</p>
+                  </div>
+                  <div className="min-w-0 sm:border-l sm:border-slate-200 sm:pl-4 dark:sm:border-neutral-800">
+                    <div className="mb-2 flex items-center gap-2 text-slate-500 dark:text-neutral-400">
+                      <Server className="h-4 w-4 shrink-0 text-rose-500" />
+                      <span className="text-[11px] font-semibold uppercase tracking-wide">IT Admin</span>
                     </div>
-                    <div className="p-1.5">
-                      <ShieldCheck className="w-4 h-4 mx-auto text-pink-500 mb-1" />
-                      <span className="block text-[11px] font-bold text-neutral-800 dark:text-neutral-200">SOC & Burp</span>
-                      <span className="block text-[10px] text-neutral-400">Cyber Sec</span>
+                    <p className="font-medium leading-5 text-slate-800 dark:text-neutral-100">PT. Arai Rubber Seal</p>
+                  </div>
+                  <div className="min-w-0 sm:border-l sm:border-slate-200 sm:pl-4 dark:sm:border-neutral-800">
+                    <div className="mb-2 flex items-center gap-2 text-slate-500 dark:text-neutral-400">
+                      <ShieldCheck className="h-4 w-4 shrink-0 text-rose-500" />
+                      <span className="text-[11px] font-semibold uppercase tracking-wide">Security</span>
                     </div>
+                    <p className="font-medium leading-5 text-slate-800 dark:text-neutral-100">SOC & Burp Suite</p>
                   </div>
                 </div>
               </div>
@@ -229,23 +199,18 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
         </RevealOnScroll>
 
-        {/* Stats Row with RevealOnScroll */}
         <RevealOnScroll direction="up" delayMs={150}>
-          <div className="mt-16 pt-8 border-t border-neutral-200/80 dark:border-neutral-800/80 grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-slate-200/80 pt-8 dark:border-neutral-800 sm:grid-cols-4">
             {PERSONAL_INFO.keyStats.map((item) => (
-              <div key={item.label} className="text-left">
-                <span className="block text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white tabular-nums tracking-tight">
+              <div key={item.label} className="min-w-0">
+                <dt className="text-[13px] font-medium text-slate-500 dark:text-neutral-400">{item.label}</dt>
+                <dd className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
                   {item.value}
-                </span>
-                <span className="block text-xs font-semibold text-pink-600 dark:text-pink-400 mt-0.5">
-                  {item.label}
-                </span>
-                <span className="block text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-                  {item.desc}
-                </span>
+                </dd>
+                <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-neutral-500">{item.desc}</p>
               </div>
             ))}
-          </div>
+          </dl>
         </RevealOnScroll>
       </div>
     </section>

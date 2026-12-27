@@ -1,4 +1,5 @@
-import {
+﻿import {
+  amgalaFoundation,
   heroZaraAvatar,
   officeAraiWorkplace,
   projectCyberSecuritySoc,
@@ -98,7 +99,7 @@ export interface SkillCategory {
   description: string;
   items: {
     name: string;
-    level: string;
+    level?: string;
     category: string;
   }[];
 }
@@ -544,240 +545,276 @@ export const SKILL_GROUPS: SkillCategory[] = [
   {
     title: "Web Development",
     iconName: "Code",
-    description: "Pengembangan antarmuka modern yang cepat, elegan, dan logika backend yang andal.",
+    description: "Pengembangan web modern dengan fokus pada antarmuka rapi, responsif, dan logika aplikasi yang terstruktur.",
     items: [
-      { name: "React.js", level: "Mahir", category: "Frontend" },
-      { name: "Laravel (PHP)", level: "Mahir", category: "Backend" },
-      { name: "PHP", level: "Mahir", category: "Backend" },
-      { name: "HTML5 & Modern CSS3", level: "Ahli", category: "Frontend" },
-      { name: "JavaScript (ES6+)", level: "Mahir", category: "Frontend" },
-      { name: "Tailwind CSS & Bootstrap", level: "Ahli", category: "UI/UX" },
-      { name: "RESTful API Integration", level: "Mahir", category: "Full-Stack" },
-      { name: "MySQL / Relational DB", level: "Menengah", category: "Database" }
+      { name: "React.js", category: "Frontend" },
+      { name: "TypeScript", category: "Frontend" },
+      { name: "Laravel (PHP)", category: "Backend" },
+      { name: "PHP", category: "Backend" },
+      { name: "JavaScript (ES6+)", category: "Frontend" },
+      { name: "HTML5 & CSS3", category: "Frontend" },
+      { name: "Tailwind CSS & Bootstrap", category: "UI" },
+      { name: "MySQL / Relational DB", category: "Database" },
+      { name: "RESTful API", category: "Integration" }
     ]
   },
   {
-    title: "IT Administration & Infrastructure",
+    title: "IT Administration & Operations",
     iconName: "Server",
-    description: "Pengelolaan server terpusat, routing domain, pelacakan digital, dan operasional jaringan.",
+    description: "Dukungan operasional IT harian, pencatatan aset, pemeliharaan perangkat, dan kebutuhan teknis kantor.",
     items: [
-      { name: "Centralized Server Management", level: "Mahir", category: "IT Admin" },
-      { name: "Domain & DNS Routing", level: "Mahir", category: "Networking" },
-      { name: "Google Ads Tracking & GTM", level: "Mahir", category: "Analytics" },
-      { name: "Cisco Packet Tracer", level: "Menengah", category: "Simulation" },
-      { name: "Windows & Linux Hardening", level: "Menengah", category: "Security" },
-      { name: "Hardware & IT Support", level: "Ahli", category: "Operations" },
-      { name: "Multi-Domain Maintenance", level: "Ahli", category: "IT Admin" }
+      { name: "IT Asset & Inventory Tracking", category: "IT Admin" },
+      { name: "Hardware & Printer Support", category: "Support" },
+      { name: "Multi-Domain Maintenance", category: "Web Ops" },
+      { name: "Google Ads Tracking & GTM", category: "Tracking" },
+      { name: "Preventive Maintenance", category: "Operations" },
+      { name: "Technical Documentation & Excel", category: "Documentation" }
     ]
   },
   {
-    title: "Cyber Security & Defensive Sec",
+    title: "Web Security & Troubleshooting",
     iconName: "ShieldCheck",
-    description: "Investigasi kerentanan, operasi SOC, intelijen ancaman, dan pengujian penetrasi web.",
+    description: "Penanganan masalah web dasar, pembersihan malware PHP, dan praktik keamanan web tingkat dasar.",
     items: [
-      { name: "SOC Operations & Log Analysis", level: "Terdidik", category: "Defensive" },
-      { name: "Burp Suite Web Exploitation", level: "Terdidik", category: "AppSec" },
-      { name: "Cyber Threat Intelligence (CTI)", level: "Terdidik", category: "SecOps" },
-      { name: "Penetration Testing Methodology", level: "Terdidik", category: "Offensive" },
-      { name: "OSINT (Open-Source Intelligence)", level: "Mahir", category: "Intelligence" },
-      { name: "Basic Cryptography & Permissions", level: "Menengah", category: "Security" }
+      { name: "Basic Web Security (OWASP)", category: "Security" },
+      { name: "PHP Malware Cleanup & Recovery", category: "Recovery" },
+      { name: "Error & Log Troubleshooting", category: "Troubleshooting" },
+      { name: "Burp Suite (Dasar)", category: "Testing" },
+      { name: "Basic Networking (Packet Tracer)", category: "Networking" }
     ]
   },
   {
-    title: "Manajemen & Bahasa",
+    title: "Tools & Bahasa",
     iconName: "Award",
-    description: "Kolaborasi lintas divisi, komunikasi strategis, dan kemampuan multibahasa.",
+    description: "Tools kerja harian dan kemampuan bahasa untuk komunikasi serta dokumentasi.",
     items: [
-      { name: "Project Management (Agile)", level: "Mahir", category: "Management" },
-      { name: "Strategic Communication", level: "Ahli", category: "Leadership" },
-      { name: "Git & Version Control", level: "Mahir", category: "DevTools" },
-      { name: "Bahasa Indonesia", level: "Native / Bilingual", category: "Language" },
-      { name: "Bahasa Jepang (JLPT N5)", level: "Elementary (N5)", category: "Language" },
-      { name: "Bahasa Inggris", level: "Elementary Working", category: "Language" }
+      { name: "Git & GitHub", category: "Tools" },
+      { name: "VS Code", category: "Tools" },
+      { name: "Bahasa Indonesia (Native)", category: "Language" },
+      { name: "Bahasa Inggris (Elementary)", category: "Language" },
+      { name: "Bahasa Jepang (JLPT N5)", category: "Language" }
     ]
   }
 ];
-
 export const PROJECTS: Project[] = [
   {
     id: "frantinco-multi-domain",
-    title: "Centralized Multi-Site Server & Domain Routing Manager",
+    title: "Multi-Site Server & Domain Manager",
     category: "it-system",
     categoryLabel: "IT System & Web",
-    role: "Junior Software Engineer",
-    roleContribution: "Full-Stack Development (Independen): Merancang skema REST API Laravel untuk healthcheck, routing DNS, audit tracking Google Tag Manager, dan dashboard monitoring real-time React.",
+    role: "Junior Software Engineer (PT Frantinco Indah Makmur)",
+    roleContribution: "Mengelola dashboard monitoring, audit DNS/SSL, dan pelacakan Google Tag Manager untuk 20+ website perusahaan.",
     period: "2025 - 2026",
-    description: "Sistem pemeliharaan terpusat untuk 20+ website korporat dengan pemantauan DNS routing, stabilitas server, dan integrasi Google Ads conversion tracking.",
-    longDescription: "Proyek manajemen infrastruktur komprehensif untuk PT Frantinco Indah Makmur. Mengintegrasikan pemantauan 20+ domain perusahaan dalam centralized hosting, menyelesaikan isu penelusuran konversi (missing conversions & tag errors), dan mengoptimasi kecepatan load website menggunakan Laravel dan arsitektur UI React.",
-    problemSolved: "Lebih dari 20 domain perusahaan tersebar tanpa monitoring terpusat, sering terjadi kegagalan SSL yang tidak terpantau, serta konversi iklan Google Ads hilang akibat script tags yang broken.",
-    architectureApproach: "Menerapkan Scheduled Worker di Laravel untuk ping berkala ke endpoint domain, parsing status DNS, dan agregasi data ke MySQL. Frontend dibangun dengan React & Tailwind untuk visualisasi status real-time dengan status badge dinamis.",
+    description: "Monitoring terpusat 20+ website perusahaan, mencakup DNS, SSL, dan tracking Google Ads.",
+    longDescription: "Proyek infrastruktur web untuk PT Frantinco Indah Makmur. Mengelola 20+ domain dalam lingkungan server terpusat, memperbaiki isu conversion tracking Google Ads, serta memantau kesehatan domain dan performa situs.",
+    problemSolved: "Domain tersebar tanpa monitoring terpusat, SSL bermasalah, dan conversion tag Google Ads sering gagal tercatat.",
+    architectureApproach: "Laravel worker untuk healthcheck/DNS, MySQL untuk agregasi data, React + Tailwind untuk dashboard status.",
     image: projectMultiSiteDash,
-    tags: ["Laravel", "React", "Server Management", "Google Tag Manager", "DNS Routing"],
+    tags: ["Laravel", "React", "MySQL", "DNS", "Google Tag Manager"],
     features: [
-      "Pemantauan status 20+ website korporat secara realtime",
-      "Pemasangan dan audit Google Ads conversion tracking tags",
-      "Pencegahan dan perbaikan routing domain serta SSL renewal",
-      "Optimasi performa halaman dan caching lintas server"
+      "Monitoring status 20+ domain",
+      "Audit Google Ads conversion/tag",
+      "Pengecekan routing DNS & SSL",
+      "Optimasi performa halaman"
     ],
-    metrics: "20+ Domain Dikelola · 99.8% Uptime · 0 Tag Error",
+    metrics: "20+ domain dikelola",
     liveUrl: "https://frantinco.com",
-    githubUrl: "https://github.com/azzahraph8",
+    githubUrl: "https://github.com/TsukiSumeragi",
     demoCredentials: {
-      role: "Lead Administrator / Evaluator",
+      role: "Evaluator",
       email: "recruiter.eval@zara-systems.id",
       password: "DemoEnterprise2026!",
-      notes: "Akses penuh ke dashboard monitoring 20 domain dan log SSL."
+      notes: "Akses demo dashboard monitoring."
     }
   },
   {
     id: "suara-kita-portal",
-    title: "Suara Kita Digital Platform & Advocacy Portal",
+    title: "Suara Kita Digital Platform",
     category: "web",
     categoryLabel: "Web Application",
-    role: "Co-Leader IT Development",
-    roleContribution: "Frontend & Architecture Lead: Memimpin tim dalam merancang wireframe Figma, membagi tugas sprint, mengimplementasikan antarmuka React responsif, dan mengintegrasikan autentikasi JWT.",
+    role: "Co-Leader IT Development (Suara Kita)",
+    roleContribution: "Merancang UI React responsif, alur konten, dan integrasi API untuk platform organisasi.",
     period: "2026",
-    description: "Platform digital responsif dan interaktif untuk organisasi Suara Kita dengan fitur advokasi, artikel program, publikasi kegiatan, dan partisipasi pemuda.",
-    longDescription: "Mengarahkan tim IT Development dalam merancang dan mengembangkan platform portal digital Suara Kita. Fokus utama meliputi UI yang ramah seluler, arsitektur data terstruktur dengan Laravel API, serta antarmuka React yang modern dengan animasi halus untuk meningkatkan keterlibatan audiens.",
-    problemSolved: "Organisasi advokasi pemuda membutuhkan portal terpercaya untuk menjangkau audiens muda tanpa hambatan akses lambat di ponsel atau formulir manual yang tercecer.",
-    architectureApproach: "Menggunakan pola arsitektur Client-Server terpisah (React SPA + Laravel RESTful API). Autentikasi berbasis Token (Sanctum), validasi input ketat terhadap XSS/CSRF, serta optimasi bundle size untuk mobile-first performance.",
+    description: "Portal organisasi untuk publikasi program dan kegiatan dengan tampilan responsif.",
+    longDescription: "Platform digital Suara Kita untuk publikasi artikel, kegiatan, dan partisipasi pemuda. Fokus pada akses mobile cepat, struktur konten jelas, dan pengalaman pengguna yang rapi.",
+    problemSolved: "Informasi program tersebar dan sulit diakses audiens mobile.",
+    architectureApproach: "React SPA dengan API backend, desain mobile-first, dan komponen UI modular.",
     image: projectSuaraKitaPortal,
-    tags: ["React", "Laravel API", "Tailwind CSS", "Mobile-First", "Digital System"],
+    tags: ["React", "Laravel API", "Tailwind CSS", "REST API"],
     features: [
-      "Sistem publikasi artikel dan kegiatan pemuda terintegrasi",
-      "Antarmuka cepat dengan load time < 1.2 detik di perangkat seluler",
-      "Manajemen formulir partisipasi dan pendaftaran program relawan",
-      "Desain adaptif dengan dukungan tema kontras tinggi"
+      "Publikasi artikel & kegiatan",
+      "Form partisipasi program",
+      "Tampilan mobile-first",
+      "Komponen UI reusable"
     ],
-    metrics: "Peningkatan 45% Mobile Engagement · Nilai Lighthouse 96",
+    metrics: "Portal organisasi aktif",
     liveUrl: "https://suarakita.org",
-    githubUrl: "https://github.com/azzahraph8",
-    demoCredentials: {
-      role: "Public Visitor & Content Reviewer",
-      email: "evaluator@suarakita.demo",
-      password: "SuaraKita2026#Demo",
-      notes: "Langsung masuk sebagai reviewer publikasi advokasi."
-    }
+    githubUrl: "https://github.com/TsukiSumeragi"
   },
   {
     id: "cyber-sec-soc-analysis",
-    title: "Defensive Security SOC Incident & Traffic Analyzer",
+    title: "SOC Incident & Traffic Analyzer",
     category: "security",
     categoryLabel: "Cyber Security",
-    role: "Security Trainee & Researcher",
-    roleContribution: "Security Analyst: Melakukan pentest manual web dengan Burp Suite, analisis packet capture (.pcap) di Wireshark, dan pembuatan matriks mitigasi OWASP Top 10.",
+    role: "Security Trainee (Wo-Men In Tech Security)",
+    roleContribution: "Menganalisis log SOC, melakukan pengujian web dengan Burp Suite, dan mendokumentasikan mitigasi OWASP.",
     period: "2025 - 2026",
-    description: "Dashboard analisis intelijen ancaman siber (CTI), pemeriksaan log operasional SOC, dan simulasi penelusuran kerentanan web menggunakan Burp Suite.",
-    longDescription: "Hasil implementasi program Wo-Men In Tech Security di mana Zara menuntaskan 7 latihan pertahanan dan serangan siber. Berisi dokumentasi pengujian celah keamanan web (XSS, SQL Injection, CSRF), analisis paket lalu lintas jaringan, simulasi Packet Tracer, dan pemetaan ancaman CTI.",
-    problemSolved: "Aplikasi internal rentan terhadap serangan injection dan intercept data sensitif tanpa adanya pemantauan insiden berbasis SIEM/SOC yang memadai.",
-    architectureApproach: "Penerapan metodologi audit keamanan OWASP Testing Guide. Mengombinasikan analisis paket jaringan Wireshark, interceptor Burp Suite, dan pemodelan topologi pertahanan DMZ di Cisco Packet Tracer.",
+    description: "Dokumentasi latihan SOC, analisis trafik jaringan, dan audit kerentanan web.",
+    longDescription: "Dokumentasi latihan defensive/offensive security: analisis insiden SOC, inspeksi trafik jaringan, pengujian kerentanan web, dan rekomendasi mitigasi berbasis OWASP.",
+    problemSolved: "Visibilitas insiden dan kerentanan aplikasi belum terdokumentasi secara rapi.",
+    architectureApproach: "Workflow analisis: log review, Burp Suite testing, packet analysis, lalu laporan mitigasi.",
     image: projectCyberSecuritySoc,
-    tags: ["SOC Operations", "Burp Suite", "Packet Tracer", "Log Analysis", "OSINT"],
+    tags: ["SOC", "Burp Suite", "OWASP", "Wireshark", "Packet Tracer"],
     features: [
-      "Visualisasi log insiden keamanan dan klasifikasi tingkat risiko",
-      "Simulasi topologi jaringan aman menggunakan Cisco Packet Tracer",
-      "Metodologi reconnaissance dan vulnerability mapping aplikasi web",
-      "Penyusunan rekomendasi mitigasi sesuai standar OWASP Top 10"
+      "Klasifikasi insiden & risiko",
+      "Pengujian kerentanan web",
+      "Analisis trafik jaringan",
+      "Rekomendasi mitigasi OWASP"
     ],
-    metrics: "7 Latihan Akhir Berhasil · Audit Standar OWASP",
+    metrics: "7 latihan security selesai",
     liveUrl: "https://tryhackme.com",
-    githubUrl: "https://github.com/azzahraph8",
-    demoCredentials: {
-      role: "SOC Analyst / Auditor",
-      email: "soc.auditor@defsec.local",
-      password: "AuditSOC2026!Secure",
-      notes: "Akses sandbox simulasi insiden dan log inspeksi."
-    }
+    githubUrl: "https://github.com/TsukiSumeragi"
   },
   {
     id: "arai-it-inventory",
-    title: "Industrial IT Asset & Network Maintenance System",
+    title: "IT Asset & Network Maintenance System",
     category: "it-system",
     categoryLabel: "IT Administration",
-    role: "IT Administrator",
-    roleContribution: "Sole Developer & IT Admin: Menganalisis alur operasional pabrik, merancang database inventaris MySQL, mengembangkan dashboard CRUD berbasis web, dan menyusun SOP pemeliharaan.",
+    role: "IT Administrator (PT Arai Rubber Seal Indonesia)",
+    roleContribution: "Mencatat aset IT, tiket kendala, dan log pemeliharaan jaringan/perangkat operasional pabrik.",
     period: "2026",
-    description: "Sistem pelacakan inventaris IT, riwayat servis perangkat keras, jadwal pemeliharaan jaringan, dan log izin akses untuk PT. Arai Rubber Seal Indonesia.",
-    longDescription: "Membantu efisiensi operasional pabrik manufaktur dengan mendigitalkan catatan riwayat pemeliharaan perangkat komputer, alokasi printer, server database lokal, serta pemantauan titik jaringan di area produksi dan kantor.",
-    problemSolved: "Pencatatan aset komputer dan penanganan tiket kendala teknis pabrik sebelumnya menggunakan kertas spreadsheet manual yang rawan hilang dan sulit dilacak.",
-    architectureApproach: "Aplikasi web internal menggunakan PHP MVC, basis data relasional MySQL dengan index pada nomor seri aset, serta ekspor PDF otomatis untuk audit internal perusahaan.",
+    description: "Sistem pencatatan aset IT, tiket kendala, dan log maintenance pabrik.",
+    longDescription: "Sistem internal untuk membantu operasional IT pabrik: inventaris perangkat, riwayat servis, kontrol akses, dan pelaporan pemeliharaan.",
+    problemSolved: "Pencatatan aset dan tiket manual menyulitkan pelacakan status serta audit.",
+    architectureApproach: "Aplikasi web CRUD dengan database MySQL, role akses, dan ekspor laporan.",
     image: projectMultiSiteDash,
-    tags: ["PHP", "Laravel", "MySQL", "IT Inventory", "Network Admin"],
+    tags: ["PHP", "Laravel", "MySQL", "IT Inventory", "Networking"],
     features: [
-      "Pencatatan siklus hidup perangkat keras IT dan lisensi perangkat lunak",
-      "Sistem tiket kendala teknis internal divisi perusahaan",
-      "Log kontrol hak akses pengguna ke sistem manufaktur",
-      "Export laporan pemeliharaan berkala untuk manajemen"
+      "Inventaris perangkat & lisensi",
+      "Tiket kendala internal",
+      "Log akses & maintenance",
+      "Laporan berkala"
     ],
-    metrics: "100+ Aset IT Tercatat · Penurunan Response Time Dukungan IT",
-    liveUrl: "#",
-    githubUrl: "https://github.com/azzahraph8",
-    demoCredentials: {
-      role: "Factory Plant Supervisor",
-      email: "supervisor.arai@rubberseal.co.id",
-      password: "AraiPlant2026!",
-      notes: "Akses inventaris perangkat keras dan sistem tiket pabrik."
-    }
+    metrics: "Aset IT terdokumentasi",
+    githubUrl: "https://github.com/TsukiSumeragi"
   },
   {
     id: "youth-ranger-web",
-    title: "Youth Ranger Indonesia Interactive Web App",
+    title: "Youth Ranger Indonesia Website",
     category: "web",
-    categoryLabel: "Web Application",
-    role: "Website Developer",
-    roleContribution: "Frontend Specialist: Mengembangkan reusable UI components, styling responsive dengan CSS/Tailwind, dan integrasi API form pendaftaran program kepemudaan.",
+    categoryLabel: "Web Development",
+    role: "Website Developer (Youth Ranger Indonesia)",
+    roleContribution: "Mengembangkan komponen UI responsif dan integrasi konten program komunitas. Kontribusi periode sebelumnya — bukti resmi terlampir via sertifikat.",
     period: "2025 - 2026",
-    description: "Aplikasi web interaktif untuk komunitas pemuda berskala nasional dengan sistem komponen UI modular berbasis React dan backend Laravel.",
-    longDescription: "Membangun antarmuka pengguna interaktif dan menghubungkan komponen UI dengan RESTful backend. Menghadirkan navigasi yang mulus, galeri program kerja, dan sistem verifikasi peserta event.",
-    problemSolved: "Komunitas memerlukan platform acara dengan alur pendaftaran peserta yang tidak putus di tengah jalan saat lonjakan ribuan pengunjung bersamaan.",
-    architectureApproach: "Pemisahan presentational & container components di React, optimasi rendering memoization, dan validasi form di sisi klien (client-side form validation) sebelum dikirim ke backend API.",
+    description: "Website komunitas pemuda untuk publikasi program dan kegiatan secara responsif.",
+    longDescription: "Pengembangan website Youth Ranger Indonesia untuk menampilkan program, kegiatan, dan alur partisipasi komunitas. Kontribusi periode sebelumnya — bukti resmi terlampir via sertifikat.",
+    problemSolved: "Komunitas membutuhkan kanal informasi program yang rapi dan mudah diakses.",
+    architectureApproach: "Komponen UI modular, layout responsif, dan integrasi konten dinamis.",
     image: projectSuaraKitaPortal,
-    tags: ["React", "Laravel", "REST API", "UI Components", "Performance"],
+    tags: ["React", "Laravel", "REST API", "Responsive UI"],
     features: [
-      "Desain antarmuka reusable component library",
-      "Koneksi RESTful API untuk fetching program secara dinamis",
-      "Dukungan caching state untuk pengalaman navigasi tanpa jeda",
-      "Formulir registrasi keanggotaan terenkripsi"
+      "Halaman program & kegiatan",
+      "Komponen UI reusable",
+      "Layout responsif",
+      "Form pendaftaran/event"
     ],
-    metrics: "Ribuan Pengunjung Bulanan · Responsif di Semua Ukuran Layar",
-    liveUrl: "https://youthranger.id",
-    githubUrl: "https://github.com/azzahraph8",
-    demoCredentials: {
-      role: "Guest Member",
-      email: "participant.demo@youthranger.id",
-      password: "YouthRanger2026!",
-      notes: "Akses fitur pendaftaran program kerja dan modul event."
-    }
+    metrics: "Kontribusi terverifikasi sertifikat",
+    liveUrl: "https://youthrangerindonesia.com/"
   },
   {
     id: "amgala-foundation",
-    title: "AMGALA Foundation Information & Program Hub",
+    title: "AMGALA Foundation Website",
     category: "web",
     categoryLabel: "Web Development",
-    role: "Website Developer",
-    roleContribution: "Full-Stack Developer: Merancang database MySQL donasi, mengimplementasikan backend PHP Laravel, dan mendesain layout responsif ramah pengguna.",
+    role: "Web Developer (AMGALA Foundation)",
+    roleContribution: "Kontribusi utama pada migrations/relasi DB, routing web.php, view Blade, & script frontend.",
     period: "2024 - 2025",
-    description: "Website resmi yayasan nirlaba dengan manajemen basis data MySQL untuk publikasi inisiatif sosial dan transparansi program kemanusiaan.",
-    longDescription: "Mengembangkan aplikasi web lengkap untuk AMGALA Foundation. Membangun antarmuka ramah pengguna, integrasi database relasional yang stabil, dan skema konten dinamis untuk pembaruan kegiatan berkala.",
-    problemSolved: "Yayasan membutuhkan transparansi dana program kemanusiaan dengan arsip terorganisir yang mudah dicari oleh calon donatur institusional.",
-    architectureApproach: "Laravel MVC dengan Blade templating dan integrasi MySQL. Struktur routing aman dengan middleware otentikasi role admin yayasan.",
-    image: projectSuaraKitaPortal,
-    tags: ["Laravel (PHP)", "MySQL", "Full-Stack", "Non-Profit", "Responsive"],
+    description: "Website yayasan untuk publikasi program sosial dan informasi kegiatan.",
+    longDescription: "Pengembangan website AMGALA Foundation menggunakan Laravel Blade/Vue.js dan MySQL. Tampilan live telah diperbarui pada periode berikutnya; kontribusi utama pada migrations/relasi DB, routing web.php, view Blade, & script frontend.",
+    problemSolved: "Yayasan membutuhkan website program yang terstruktur dan mudah dikelola.",
+    architectureApproach: "Laravel MVC (Blade) dengan database MySQL, routing terstruktur, dan aset frontend berbasis Vite/Vue.",
+    image: amgalaFoundation,
+    tags: ["Laravel", "PHP", "Blade", "Vue.js", "MySQL"],
     features: [
-      "Dashboard admin untuk pengelolaan program yayasan",
-      "Skema database MySQL yang ternormalisasi dengan baik",
-      "Tampilan transparan laporan kegiatan dan galeri dampak sosial",
-      "Integrasi formulir donasi dan narahubung cepat"
+      "Manajemen konten program yayasan",
+      "Relasi database MySQL",
+      "Routing & halaman Blade",
+      "Integrasi frontend Vite/Vue"
     ],
-    metrics: "Aplikasi Stabil Tanpa Bug Kritis · 100% Mobile Ready",
-    liveUrl: "https://amgala.org",
-    githubUrl: "https://github.com/azzahraph8",
-    demoCredentials: {
-      role: "Public Auditor",
-      email: "auditor@amgala.demo",
-      password: "AmgalaDonasi2026#",
-      notes: "Akses ke dashboard transparansi program yayasan."
-    }
+    metrics: "Kontribusi 2024-2025",
+    liveUrl: "https://www.amgalafoundation.org/",
+    githubUrl: "https://github.com/Reza1290/amgala-foundation"
+  },
+  {
+    id: "showcase-student-hub-pro",
+    title: "Student Hub Pro",
+    category: "web",
+    categoryLabel: "GitHub Showcase",
+    role: "Personal Project",
+    roleContribution: "Membangun dashboard pembelajaran mahasiswa dengan komponen modular, state management, dan routing terstruktur.",
+    period: "2024",
+    description: "Dashboard pembelajaran mahasiswa untuk memantau progres kursus, mendaftar kelas dari katalog, dan mengelola profil akademik.",
+    longDescription: "Aplikasi web untuk kebutuhan student hub: memantau progres belajar, melihat katalog kelas, melakukan enrollment, serta mengelola profil akademik. Dibangun dengan pendekatan komponen modular dan state yang terpusat.",
+    problemSolved: "Informasi kursus, progres, dan profil mahasiswa perlu ditampilkan dalam satu dashboard yang ringkas.",
+    architectureApproach: "Arsitektur komponen modular berbasis shadcn/ui (Radix UI) untuk halaman dashboard, katalog, kursus, dan profil. State management dengan Zustand (useCourseStore, useUIStore) untuk alur pendaftaran kelas, kalkulasi statistik, dan toggle tema. Routing dan data fetching terstruktur menggunakan React Router & TanStack Query.",
+    image: projectSuaraKitaPortal,
+    tags: ["TypeScript", "React 18", "Vite 8", "Tailwind CSS", "shadcn/ui", "Zustand", "React Router", "TanStack Query"],
+    features: [
+      "Dashboard progres kursus dan statistik belajar",
+      "Katalog kelas dengan alur enrollment",
+      "Halaman profil akademik",
+      "State global dengan Zustand & data fetching TanStack Query"
+    ],
+    metrics: "Live demo tersedia",
+    liveUrl: "https://student-hub-pro-eight.vercel.app/",
+    githubUrl: "https://github.com/TsukiSumeragi/student-hub-pro"
+  },
+  {
+    id: "showcase-java-pariwisata",
+    title: "Java Informasi Pariwisata",
+    category: "web",
+    categoryLabel: "GitHub Showcase",
+    role: "Personal Project",
+    roleContribution: "Membangun aplikasi Java berbasis Spring Boot untuk pengelolaan data dan tampilan informasi secara terstruktur.",
+    period: "2023",
+    description: "Aplikasi informasi berbasis Java Spring Boot untuk pengelolaan data secara terstruktur.",
+    longDescription: "Aplikasi Java berbasis Spring Boot (Maven) dengan Thymeleaf, JPA, dan MySQL untuk pengelolaan data melalui halaman web lokal. Proyek berbasis Java yang berjalan secara lokal (desktop/console); demo tersedia melalui source code GitHub dan screenshot.",
+    problemSolved: "Data perlu dikelola dan ditampilkan secara terstruktur melalui alur CRUD yang jelas.",
+    architectureApproach: "Spring Boot MVC dengan layer controller, service, repository, model, dan template Thymeleaf untuk tampilan.",
+    image: projectMultiSiteDash,
+    tags: ["Java 21", "Spring Boot", "Maven", "Thymeleaf", "MySQL", "JPA"],
+    features: [
+      "CRUD data berbasis Spring Boot MVC",
+      "Template halaman dengan Thymeleaf",
+      "Persistensi data dengan JPA & MySQL",
+      "Struktur project Maven yang rapi"
+    ],
+    metrics: "Source code & screenshot",
+    githubUrl: "https://github.com/TsukiSumeragi/Java-informasi_pariwisata"
+  },
+  {
+    id: "showcase-diro-badminton",
+    title: "DIRO Badminton Court Booking",
+    category: "web",
+    categoryLabel: "GitHub Showcase",
+    role: "Personal Project",
+    roleContribution: "Membangun aplikasi reservasi lapangan full-stack dengan frontend Next.js dan backend Go Fiber.",
+    period: "2024",
+    description: "Aplikasi reservasi lapangan badminton full-stack dengan pemilihan jadwal, slot real-time, dan konfirmasi pembayaran mock.",
+    longDescription: "Aplikasi reservasi lapangan badminton full-stack. Pengguna dapat memilih tanggal, waktu, dan lapangan, melihat ketersediaan slot, lalu melakukan pemesanan hingga konfirmasi status.",
+    problemSolved: "Proses reservasi lapangan perlu menampilkan ketersediaan slot dan alur booking yang jelas.",
+    architectureApproach: "Frontend responsif berbasis Next.js 16 (App Router), React 19, dan Tailwind CSS v4. Backend REST API ringan menggunakan Go 1.25 & Fiber v2 untuk manajemen slot (/api/slots) dan pemesanan (/api/book).",
+    image: projectCyberSecuritySoc,
+    tags: ["Next.js 16", "React 19", "Tailwind CSS v4", "Go 1.25", "Fiber v2", "REST API"],
+    features: [
+      "Pemilihan tanggal, waktu, dan lapangan",
+      "Ketersediaan slot real-time",
+      "Alur booking hingga konfirmasi pembayaran mock",
+      "REST API slot dan pemesanan dengan Go Fiber"
+    ],
+    metrics: "Live demo tersedia",
+    liveUrl: "https://diro-badminton-test.vercel.app/",
+    githubUrl: "https://github.com/TsukiSumeragi/diro-badminton-test"
   }
 ];
 
@@ -1131,3 +1168,9 @@ export const CERTIFICATIONS = [
     desc: "Pemahaman algoritma dasar, struktur percabangan & perulangan, dan pemrograman berbasis objek Java."
   }
 ];
+
+
+
+
+
+

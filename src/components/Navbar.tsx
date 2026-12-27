@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Sun,
   Moon,
@@ -87,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
       >
         <div
           style={{ width: `${progress}%` }}
-          className="h-full bg-gradient-to-r from-pink-500 via-rose-400 to-pink-600 transition-all duration-100 ease-out shadow-xs shadow-pink-500/50"
+          className="h-full bg-gradient-to-r from-pink-500 via-rose-400 to-pink-600 transition-all duration-100 ease-out "
         />
       </div>
 
@@ -120,15 +120,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               type="button"
               onClick={() => scrollToSection('kontak')}
               title={`${activity.badge}: ${activity.shortSummary} · Klik untuk chat langsung!`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-neutral-800/90 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-slate-200/90 dark:border-neutral-700/80 transition-all group max-w-[210px] sm:max-w-sm truncate"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-neutral-800/90 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-slate-200/90 dark:border-neutral-700/80 transition-all group max-w-[170px] sm:max-w-sm min-w-0 overflow-hidden"
             >
               <span className={`w-2 h-2 rounded-full ${activity.dotColor} animate-pulse shrink-0`} />
               <span className="font-mono font-bold text-[11px] sm:text-xs text-slate-800 dark:text-neutral-200 tabular-nums shrink-0">
                 {activity.timeStr}
               </span>
               <span className="text-slate-300 dark:text-neutral-700">·</span>
-              <span className="text-[11px] sm:text-xs font-semibold text-rose-600 dark:text-rose-400 group-hover:underline truncate">
-                {activity.isAvailableNow ? 'Online' : activity.badge.replace(/[🟢💼🎓🌙]/g, '').trim()}
+              <span className="min-w-0 truncate text-[11px] font-semibold text-rose-600 dark:text-rose-400 group-hover:underline sm:text-xs">
+                {activity.isAvailableNow ? 'Online' : activity.badge.trim()}
               </span>
               <span className="hidden lg:inline text-[11px] text-slate-500 dark:text-neutral-400">
                 ({activity.actionText})
@@ -245,3 +245,5 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
     </>
   );
 };
+
+

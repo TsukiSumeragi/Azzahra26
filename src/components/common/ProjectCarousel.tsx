@@ -94,7 +94,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
     >
       {/* Carousel Main Card with animated transition */}
       <div className="relative overflow-hidden rounded-3xl bg-white dark:bg-[#121620] border border-slate-200/90 dark:border-neutral-800 shadow-xl transition-all duration-300">
-        <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[460px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[420px]">
           {/* Left / Top Visual Thumbnail Zone (7 Cols on LG) */}
           <div
             className="lg:col-span-7 relative overflow-hidden bg-slate-900 group cursor-pointer"
@@ -114,7 +114,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
 
             {/* Badges on image */}
             <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/90 dark:bg-neutral-900/90 text-rose-600 dark:text-rose-400 backdrop-blur-md shadow-xs border border-white/20">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/90 dark:bg-neutral-900/90 text-rose-700 dark:text-rose-300 backdrop-blur-md border border-white/20">
                 {currentProject.categoryLabel}
               </span>
               <span className="px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-black/60 text-white backdrop-blur-md">
@@ -129,7 +129,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
                   ★ {currentProject.metrics}
                 </div>
               )}
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600/90 backdrop-blur-md text-white text-xs font-bold">
+              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-rose-600/90 px-3 py-1.5 backdrop-blur-md text-white text-xs font-bold">
                 <span>Klik untuk Detail</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </span>
@@ -158,13 +158,13 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
               </h3>
 
               {/* Short Description */}
-              <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-neutral-300 leading-relaxed line-clamp-3">
+              <p className="mt-3 mt-0 text-sm leading-6 text-slate-600 dark:text-neutral-300 line-clamp-3">
                 {currentProject.description}
               </p>
 
               {/* Real Problem statement excerpt */}
               {currentProject.problemSolved && (
-                <div className="mt-4 p-3 rounded-xl bg-slate-50 dark:bg-neutral-900/70 border border-slate-200/80 dark:border-neutral-800 text-xs">
+                <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs dark:border-neutral-800 dark:bg-neutral-900/60">
                   <span className="font-bold text-slate-700 dark:text-neutral-300 block mb-1">
                     🎯 Solusi Masalah Nyata:
                   </span>
@@ -179,7 +179,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
                 {currentProject.tags.slice(0, 4).map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-[11px] font-semibold border border-rose-200/60 dark:border-rose-900/40"
+                    className="rounded-md border border-rose-100 bg-rose-50 px-2.5 py-1 text-[11px] font-medium text-rose-700 dark:border-rose-900/40 dark:bg-rose-950/30 dark:text-rose-300"
                   >
                     {tag}
                   </span>
@@ -197,7 +197,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectProject(currentProject)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 dark:bg-rose-600 dark:hover:bg-rose-500 rounded-xl shadow-xs transition-all"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-rose-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500"
               >
                 <span>Buka Studi Kasus</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -209,7 +209,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
                   type="button"
                   onClick={prevSlide}
                   aria-label="Proyek Sebelumnya"
-                  className="p-2 rounded-xl bg-slate-100 dark:bg-neutral-800 text-slate-700 dark:text-neutral-300 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/60 dark:hover:text-rose-400 transition-colors border border-slate-200/70 dark:border-neutral-700"
+                  className="rounded-lg border border-slate-200 bg-white p-2 text-slate-700 transition-colors hover:border-rose-300 hover:text-rose-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-rose-800 dark:hover:text-rose-300"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -218,7 +218,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
                   type="button"
                   onClick={nextSlide}
                   aria-label="Proyek Selanjutnya"
-                  className="p-2 rounded-xl bg-slate-100 dark:bg-neutral-800 text-slate-700 dark:text-neutral-300 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/60 dark:hover:text-rose-400 transition-colors border border-slate-200/70 dark:border-neutral-700"
+                  className="rounded-lg border border-slate-200 bg-white p-2 text-slate-700 transition-colors hover:border-rose-300 hover:text-rose-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-rose-800 dark:hover:text-rose-300"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -240,7 +240,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
               aria-label={`Pindah ke slide ${idx + 1}: ${proj.title}`}
               className={`h-2.5 rounded-full transition-all duration-300 ${
                 currentIndex === idx
-                  ? 'w-8 bg-rose-600 dark:bg-rose-500 shadow-xs'
+                  ? 'w-8 bg-rose-600 dark:bg-rose-500'
                   : 'w-2.5 bg-slate-300 dark:bg-neutral-700 hover:bg-rose-300'
               }`}
             />
